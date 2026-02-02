@@ -1,0 +1,653 @@
+@charset "UTF-8";
+
+html {
+	box-sizing: border-box;
+	-webkit-text-size-adjust: 100%
+}
+
+*,
+:after,
+:before {
+	background-repeat: no-repeat;
+	box-sizing: inherit
+}
+
+:after,
+:before {
+	text-decoration: inherit;
+	vertical-align: inherit
+}
+
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+audio:not([controls]) {
+	display: none;
+	height: 0
+}
+
+hr {
+	overflow: visible
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+main,
+menu,
+nav,
+section,
+summary {
+	display: block
+}
+
+summary {
+	display: list-item
+}
+
+small {
+	font-size: 80%
+}
+
+[hidden],
+template {
+	display: none
+}
+
+abbr[title] {
+	border-bottom: 1px dotted;
+	text-decoration: none
+}
+
+a {
+	background-color: transparent;
+	-webkit-text-decoration-skip: objects
+}
+
+a:active,
+a:hover {
+	outline-width: 0
+}
+
+code,
+kbd,
+pre,
+samp {
+	font-family: monospace, monospace
+}
+
+b,
+strong {
+	font-weight: bolder
+}
+
+dfn {
+	font-style: italic
+}
+
+mark {
+	background-color: #ff0;
+	color: #000
+}
+
+sub,
+sup {
+	font-size: 75%;
+	line-height: 0;
+	position: relative;
+	vertical-align: baseline
+}
+
+sub {
+	bottom: -.25em
+}
+
+sup {
+	top: -.5em
+}
+
+input {
+	border-radius: 0
+}
+
+[role=button],
+[type=button],
+[type=reset],
+[type=submit],
+button {
+	cursor: pointer
+}
+
+[disabled] {
+	cursor: default
+}
+
+[type=number] {
+	width: auto
+}
+
+[type=search][type=search]::-webkit-search-cancel-button,
+[type=search]::-webkit-search-decoration {
+	-webkit-appearance: none
+}
+
+textarea {
+	overflow: auto;
+	resize: vertical
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+	font: inherit
+}
+
+optgroup {
+	font-weight: 700
+}
+
+button {
+	overflow: visible
+}
+
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner,
+button::-moz-focus-inner {
+	border-style: 0;
+	padding: 0
+}
+
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner,
+button:-moz-focusring {
+	outline: 1px dotted
+}
+
+[type=reset],
+[type=submit],
+button,
+html [type=button]button,
+select {
+	text-transform: none
+}
+
+button,
+input,
+select,
+textarea {
+	background-color: transparent;
+	border-style: none;
+	color: inherit
+}
+
+select::-ms-expand {
+	display: none
+}
+
+select::-ms-value {
+	color: currentColor
+}
+
+legend {
+	border: 0;
+	color: inherit;
+	display: table;
+	max-width: 100%;
+	white-space: normal
+}
+
+::-webkit-file-upload-button {
+	-webkit-appearance: button;
+	font: inherit
+}
+
+[type=search]img {
+	border-style: none;
+	vertical-align: bottom
+}
+
+progress {
+	vertical-align: baseline
+}
+
+svg:not(:root) {
+	overflow: hidden
+}
+
+audio,
+canvas,
+progress,
+video {
+	display: inline-block
+}
+
+@media screen {
+	[hidden~=screen] {
+		display: inherit
+	}
+
+	[hidden~=screen]:not(:active):not(:focus):not(:target) {
+		position: absolute !important;
+		clip: rect(0 0 0 0) !important
+	}
+}
+
+[aria-busy=true] {
+	cursor: progress
+}
+
+[aria-controls] {
+	cursor: pointer
+}
+
+[aria-disabled] {
+	cursor: default
+}
+
+::-moz-selection {
+	background-color: #b3d4fc;
+	color: #000;
+	text-shadow: none
+}
+
+::selection {
+	background-color: #b3d4fc;
+	color: #000;
+	text-shadow: none
+}
+
+/* ----------------------------ここまでreset-------------------------------------------------------- */
+ul,
+ol {
+	list-style: none;
+}
+
+a {
+	text-decoration: none;
+}
+
+img {
+	max-width: 100%;
+	vertical-align: bottom;
+}
+
+body {
+	font-family: "Lobster Two", "Kaisei Decol", serif;
+	margin: 0;
+	padding: 0;
+}
+
+header {
+	background-color: #931212;
+	height: 10vh;
+	display: flex;
+	align-items: center;
+}
+
+h1 {
+	font-size: clamp(14px, 5vw, 30px);
+	margin: 0 auto;
+	letter-spacing: clamp(1px, 0.8vw, 5px);
+	padding: 0 20px;
+}
+
+footer {
+	background-color: #210606;
+	height: 7vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: white;
+}
+
+main {
+	background: url('../img/temple.jpg') center/cover no-repeat fixed;
+	min-height: 83vh;
+	width: 100vw;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#gacha-img {
+	max-width: 90%;
+	margin: 0 auto;
+	padding: 50px 10px;
+	display: flex;
+	justify-content: center;
+	gap: clamp(8px, 2vw, 15px);
+}
+
+
+#gacha-img img {
+	width: 30%;
+	max-width: 300px;
+	height: auto;
+	display: block;
+	border-radius: 10px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+	transition: transform 0.3s;
+	margin-bottom: 60px;
+
+
+	/* JS内で、画像ごとに初期状態を設定していた部分
+	img.style.opacity = '0';　　JSで初期状態を設定
+	img.style.transform = 'scale(0.5)';  JSで初期状態を設定
+	この「初期状態の設定」がJavaScript内で実行されるまでに少しの時間差があって、その間にCSSのデフォルト設定（opacity: 1; transform: scale(1);）で一瞬表示されてしまっていたよ 
+	画像がHTMLに挿入されたその瞬間から、CSSによって強制的に見えない初期状態になる。
+
+	その後にJavaScriptが実行され、setTimeoutで時間差をつけてopacity: 1;とtransform: scale(1);にスタイルを上書きしてアニメーションが始まるようにの↓だ
+
+	この流れで、「チラ見え」することなく、スムーズに1枚ずつ画像が表示されるようにした↓↓
+	JSにCSSが絡んできて難しいけどちょっと楽しいね*/
+
+	/* 1. デフォで透明 */
+	opacity: 0;
+	/* 2. デフォでtransformの初期状態も設定 */
+	transform: scale(0.5);
+}
+}
+
+#gacha-img img:hover {
+	transform: scale(1.05);
+}
+
+#btn {
+	position: fixed;
+	font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+	top: 70%;
+	left: 0;
+	right: 0;
+	color: white;
+	/* background-color: #931212; */
+	background-image: radial-gradient(ellipse at center, #f55858, #420c0c);
+	display: block;
+	width: clamp(100px, 20vw, 150px);
+	margin: 0 auto;
+	padding: 16px 0;
+	text-align: center;
+	border-radius: 50%;
+	border: 3px solid #c7bd50;
+	transition: all ease 0.3s;
+	letter-spacing: clamp(4px, 1.2vw, 8px);
+
+	font-weight: bold;
+}
+
+#btn:hover {
+	/* background-color: #fff; */
+	background-image: radial-gradient(circle at center, #ffffff, #c1c1c1);
+	color: #a82c21;
+	transform: scale(1.1);
+}
+
+#btn:active {
+	background-image: radial-gradient(ellipse at center, #fdffd6, #ffffff);
+	transform: scale(0.8);
+}
+
+/* --------------------------------------------------------------------------------------- */
+
+
+/* --------------------------------------------------------------------------------------- */
+.modal-overlay {
+	/* 画面全体に固定 */
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	/* 背景を少し暗くする */
+	background: rgba(0, 0, 0, 0.687);
+	/* 最前面に表示 */
+	z-index: 1000;
+	/* Flexboxで中央に配置 */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	/* 初期状態は非表示 */
+	opacity: 0;
+	visibility: hidden;
+	transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+    transform-origin: center center; /* JSでかわるようになってるぞ */
+}
+
+/* モーダルの表示  */
+.modal-overlay.is-open {
+	opacity: 1;
+	visibility: visible;
+	transform: none; /* デフォの表示に戻す */
+}
+
+.modal-overlay.is-closing {
+    /* iマークの座標に向かって移動し、小さくして透明にするぞ！ */
+    opacity: 0 !important;
+    visibility: hidden;
+    
+    /* JSから設定された変数を transform の値として使う！ */
+    /* translate()で移動させ、scale()で縮小させるぞ！ */
+    transform: translate(var(--end-x), var(--end-y)) scale(0);
+}
+
+/* モーダルの内容  */
+.modal-content {
+	background-color: #fff;
+	color: #333;
+	padding: 30px;
+	border-radius: 10px;
+	max-width: 90%;
+	max-height: 80vh;
+	width: 500px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+	/* モーダルの出現アニメ */
+	transform: translateY(-20px);
+	transition: transform 1.5s ease-out;
+	overflow-y: auto; /* 縦方向にはみ出したら自動でスクロールバーを表示する */
+    overflow-x: hidden; /* 横方向のはみ出しは隠す */
+}
+
+
+
+/* モーダルのスクロールバー    ::-webkit-scrollbarの疑似要素でスクロールの色を変えたりいじれる*/
+.modal-content::-webkit-scrollbar {
+    width: 0px; 
+}
+
+.is-open .modal-content {
+	transform: translateY(0);
+}
+
+.modal-content h2 {
+	font-size: 24px;
+	margin-bottom: 15px;
+	border-bottom: 2px solid #ccc;
+	padding-bottom: 5px;
+}
+
+.modal-content>p>img{
+	margin:1em;
+	width: 2.5em;
+	margin: 0 .3em;
+}
+
+
+/* --- iんふぉマーク) --- */
+.info-toggle-btn {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 999;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background-color: #931212;
+
+	color: white;
+	font-size: 20px;
+	line-height: 40px;
+
+	text-align: center;
+	border: 2px solid #c7bd50;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+
+	/* 最初は非表示にしておくよ　JS */
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* 閉じるボタンのスタイル */
+.modal-close-btn {
+	/* (適宜スタイルを追加) */
+	float: right;
+	margin-top: 15px;
+	padding: 8px 15px;
+	background-color: #931212;
+	color: white;
+	border-radius: 5px;
+}
+
+/* ハンバーガーボタンの表示状態 */
+.info-toggle-btn.is-visible {
+	opacity: 1;
+	visibility: visible;
+}
+
+.go {
+	margin: 10px auto;
+	text-align: center;
+}
+
+/* --ツールチップ本体のスタイル --- */
+#tooltip {/* JSで top/left をリアルタイムで更新する */
+	min-width: 250px;
+	max-width: 300px;
+	position: fixed;
+	z-index: 2000;
+
+	/* 初期状態は透明・非表示 */
+	opacity: 0;
+	visibility: hidden;
+
+	background: rgba(145, 121, 95, 0.851);
+	color: rgb(255, 255, 255);
+	padding: 8px 12px;
+	border-radius: 4px;
+	font-size: 14px;
+	pointer-events: none;
+	/* ツールチップがマウスイベントを邪魔しないようにする */
+	transition: opacity 0.2s ease-out;
+
+	/* カーソルから少しずらした */
+	transform: translate(15px, 15px);
+	
+}
+
+/*  ---ツールチップの表示状態 --- */
+#tooltip.is-visible {
+	opacity: 1;
+	visibility: visible;
+}
+
+#tooltip>#tooltip-templates {
+	padding: 15px;
+
+}
+
+#tooltip h3 {
+	margin: 10px;
+	display: flex;
+	justify-content: center;
+	gap: 30px
+}
+
+#tooltip>p {
+	margin: 10px;
+	line-height: 1.5;
+
+}
+
+
+#tooltip li {
+
+	display: flex;
+	justify-content: center;
+}
+
+#tooltip li>p {
+	text-align: center;
+	width: 60px;
+}
+
+
+/* --------------------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+
+	#gacha-img {
+		max-width: 95%;
+		padding: 30px 10px;
+	}
+
+	#gacha-img img {
+		max-width: 150px;
+	}
+}
+
+
+@media (max-width: 600px) {
+
+	#gacha-img {
+		padding: 20px 5px;
+	}
+
+	#gacha-img img {
+		max-width: 120px;
+	}
+
+	#btn {
+		top: 75%;
+	}
+}
+
+/* 縦並びに変える */
+@media (max-width: 400px) {
+	#gacha-img {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	#gacha-img img {
+		width: 70%;
+		max-width: 180px;
+		margin-bottom: 5px;
+	}
+
+
+
+	#btn {
+		top: 85%;
+	}
+
+	#tooltip{
+		min-width: 200px;
+	}
+#tooltip h3{
+	flex-direction: column;
+	gap:10px;
+}
+
+}

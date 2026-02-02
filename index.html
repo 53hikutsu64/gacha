@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>3連ガチャ！</title>
+	<link rel="apple-touch-icon" href="touch-icon.png" sizes="192x192">
+	<link rel="stylesheet" href="CSS/style.css">
+	<script src="JS/script.js" defer></script>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+		rel="stylesheet">
+
+</head>
+
+<body>
+	<header>
+		<h1>3連ガチャをJSで作ったぞい</h1>
+	</header>
+	<main>
+		<div id="gacha-img">
+
+		</div>
+
+		<button id="btn">SPIN</button>
+
+		<div id="info-modal" class="modal-overlay">
+			<div class="modal-content">
+				<h2>この3連ガチャ<small>の</small>解説解説～！</h2>
+				<p>HTML CSS
+					JavaScriptで作ってみたぞ！<br>画像等の素材はFireFlyで生成したものをPhotoShopでいじってゼロイチで出来たものだ！<br><small>(著作的にも安心..!)</small><br>
+				</p>
+				<h2>ガチャ<small>の</small>説明だよ</h2>
+				<p><img src="img/spin.png" alt="">を押したら特に何にも使えない3枚のカードを引いて遊べるよ。<br>ラインナップ的には<br>☆1--6枚(銅)<br>☆2--6枚(黒)<br>☆3--4枚(銀)<br>☆4--2枚(金)<br>だよ。<br>カードが引けたらマウスカーソルをカードにあわせてみてね！<br>テキストが出るよ！スマホで見ている場合はカードをタップしてね！<br><small>(☆4はちょっと豪華だったりフレームから少しはみ出してるところも見てほしいぞ)</small>
+				</p>
+				<h2>排出率</h2>
+				<p>こんな意味のないコンテンツでも気になるよね？<br>☆1--40% <br>☆2--30% <br>☆3--25% <br>☆4--5%
+					<br>こんな感じだよ。<br>あとは<img src="img/spin.png" alt="">を押してカードを触って暇をつぶそう！
+				</p>
+				<p class="go">GO!! GO!!</p>
+				<button id="close-modal-btn" class="modal-close-btn">CLOSE</button>
+			</div>
+		</div>
+
+		<button id="open-modal-btn" class="info-toggle-btn">
+			i
+		</button>
+
+	</main>
+
+	<div id="tooltip-templates" style="display: none;">
+
+		<!--    div#desc-$*18>h3+p+ul>(li>p{ATK 🗡}+p)+(li>p{DF 🛡}+p)+(li>p{Luck ஐ}+p) このエメット苦労した、早く慣れたい
+	   結局あとからカード名つけないと不自然だなってなって置換でh3にpタグを追加したよ。
+	   検索に</3>に</p><p></p></h3>みたいに入れたよ～苦労
+	   追記～h3にpタグはよくないよねって気が付いてspanに変えた、っくそ面倒だった、気を付けよう-->
+		<div id="desc-01">
+			<h3>
+				<span>★</span>
+				<span>志村拓郎</span>
+			</h3>
+			<p>下級の魔人だ。<br>羽と角の生えただけの人だ。<br>つまりは雑魚だ。<br>普段は眼鏡だけど、戦うから置いてきた。<br>視力まで雑魚だ。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>10</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>8</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>10</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-02">
+			<h3>
+				<span>★</span>
+				<span>端くれの天使</span>
+			</h3>
+			<p>下級の天使だ、羽と角の生えただけの人だ。<br>つまりは雑魚だ。<br>金髪で個性を出そうとしているが、つまらない男だ。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>8</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>10</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>10</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-03">
+			<h3>
+				<span>★</span>
+				<span>隠遁の者</span>
+			</h3>
+			<p>心優しいなんだかよくわからない人型の生き物だぞ。<br>辛い物が苦手だ。<br>赤いのに。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>7</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>12</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>10</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-04">
+			<h3>
+				<span>★</span>
+				<span>紛いの悪魔</span>
+			</h3>
+			<p>悪魔に見えるが、めちゃくちゃクオリティの高いコスプレおじさんだ。<br>素でそこそこ強い。<br>そこいらの低級モンスターよりもだ。<br>それだというのにコスプレのせいで動きが悪くなっているロマンおじさん。
+			</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>12</p>
+				</li>
+				<li>
+					<p> DF 🛡</p>
+					<p>10</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>7</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-05">
+			<h3>
+				<span>★</span>
+				<span>まだみぬ樹</span>
+			</h3>
+			<p>所謂トレントになり損ねた木だ。<br>トレントになるために必要な栄養を集めたいが、いかんせん動けない。<br>待ちのスタイル早３００年....<br>あまり強くないし、枯れないだけマシ。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>6</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>14</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>13</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-06">
+			<h3>
+				<span>★</span>
+				<span>キューロチョ</span>
+			</h3>
+			<p>胡散臭いけれど一応ドラゴン族だ。<br>それというだけで 自分を強い!偉い!と謳っているダサいタイプの鶏口牛後でみみっちい奴。<br>トカゲに毛が生えた様なもんだろ<br>調子に乗るな。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>12</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>12</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>3</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-07">
+			<h3>
+				<span>★★</span>
+				<span>ロロ・サイカ</span>
+			</h3>
+			<p>東南アジアの片田舎のあまり良くない土地神。<br>見るからに良くないだろ？<br>神の一種だからそこらの雑魚よりは流石に強い。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>13</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>11</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>8</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-08">
+			<h3>
+				<span>★★</span>
+				<span>下層の悪魔</span>
+			</h3>
+			<p>This is 下級の悪魔。<br>それ以上でも以下でもない。<br>名前もない。<br>上にはすこぶる弱い。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>16</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>11</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>12</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-09">
+			<h3>
+				<span>★★</span>
+				<span>愚鈍の天使</span>
+			</h3>
+			<p>This is 下級の天使。<br>それ以上でも以下でもない。<br>名前もない。<br>意識は高い()。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>12</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>14</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>10</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-10">
+			<h3>
+				<span>★★</span>
+				<span>西の王 トスエウ</span>
+			</h3>
+			<p>西方の英雄。<br>王として統治もしているし、支持率も高いしなかなかすごい人間。<br>ただ酒と女にだらしがないのが玉にキズ。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>15</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>15</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>12</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-11">
+			<h3>
+				<span>★★</span>
+				<span>族長リザル</span>
+			</h3>
+			<p>ドラゴニュートになったリザードマンの族長<br>強いしかっこいいけど少し生臭い。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>17</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>12</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>14</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-12">
+			<h3>
+				<span>★★</span>
+				<span>修羅の亜王</span>
+			</h3>
+			<p>鬼人の長。<br>腕とかないのに強い。<br>リザードマンを目の敵にしている。<br>稀にみる短気</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>16</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>13</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>13</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-13">
+			<h3>
+				<span>★★★</span>
+				<span>炎獄竜ムイレフ</span>
+			</h3>
+			<p>火山に住むドラゴン<br>怒って見えるけれど本当はそうでもなくて顔で損している。<br>ペンギンと仲良くなるのが夢。<br>叶いようがない</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>17</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>13</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>16</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-14">
+			<h3>
+				<span>★★★</span>
+				<span>沼地の竜 プマァース</span>
+			</h3>
+			<p>汚い大きい沼にすむドラゴン<br>早口でしゃべるタイプのオタク。<br>ドラゴンだからみんな慕った風な態度で接するが、その実、まぁ煙たがられている。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>14</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>16</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>14</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-15">
+			<h3>
+				<span>★★★</span>
+				<span>精霊王 エリフ</span>
+			</h3>
+			<p>炎の精霊王。<br>とっても偉いしすっごく強い。<br>気性が荒いけど良い所も多い。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>18</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>14</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>15</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-16">
+			<h3>
+				<span>★★★</span>
+				<span>精霊王 レタウ</span>
+			</h3>
+			<p>水の精霊王。<br>とっても偉いしすっごく強い。<br>心身ともにヌメヌメしている。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>14</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>18</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>15</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-17">
+			<h3>
+				<span>★★★★</span>
+				<span>魔王 ノメドー</span>
+			</h3>
+			<p>悪魔の王様。<br>マジつよい。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>20</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>18</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>18</p>
+				</li>
+			</ul>
+		</div>
+		<div id="desc-18">
+			<h3>
+				<span>★★★★</span>
+				<span>天使長 レグーナ</span>
+			</h3>
+			<p>天使の女王。<br>マジえらい。</p>
+			<ul>
+				<li>
+					<p>ATK 🗡</p>
+					<p>18</p>
+				</li>
+				<li>
+					<p>DF 🛡</p>
+					<p>20</p>
+				</li>
+				<li>
+					<p>Luck ஐ</p>
+					<p>18</p>
+				</li>
+			</ul>
+		</div>
+
+
+	</div>
+
+	<footer>
+		<p><small>&copy 制作日:2025/10/28</small></p>
+	</footer>
+
+</body>
+
+</html>
